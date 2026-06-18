@@ -1,0 +1,9 @@
+<div class="row-title" [class.row-title--no-bottom-padding]="noPadding">
+  <div class="row-title__label-row">
+    <mds-heading size="sm">{{ title }}</mds-heading>
+    <ng-content></ng-content>
+  </div>
+  @if (description) {
+    <mds-text size="md" color="ink-darker">{{ description }}</mds-text>
+  }
+</div>

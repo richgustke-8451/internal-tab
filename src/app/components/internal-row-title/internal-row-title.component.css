@@ -1,0 +1,21 @@
+.row-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--mds-size-xs);
+  min-height: var(--mds-size-xxxxl);
+  padding-top: var(--mds-size-lg);
+  padding-bottom: var(--mds-size-lg);
+  border-bottom: 1px solid var(--mds-color-edge-primary);
+  font-weight: 600 !important;
+}
+
+.row-title__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--mds-size-sm);
+}
+
+.row-title--no-bottom-padding {
+  padding-bottom: 0;
+}

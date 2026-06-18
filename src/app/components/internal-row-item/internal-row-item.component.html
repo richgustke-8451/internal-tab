@@ -1,0 +1,13 @@
+<div class="row-item">
+  <div class="row-item__left">
+    <mds-text size="md" color="ink-primary" fontweight="medium">{{ title }}</mds-text>
+    @if (tooltip) {
+      <mds-tooltip [text]="tooltip" position="right" [inverse]="true">
+        <mds-icon name="help-outline" size="md"></mds-icon>
+      </mds-tooltip>
+    }
+  </div>
+  <div class="row-item__right">
+    <ng-content></ng-content>
+  </div>
+</div>

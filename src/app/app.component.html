@@ -1,0 +1,107 @@
+<div class="container">
+<mds-tabs [selectedindex]="2">
+  <mds-tabs-label slot="tab" [tabnum]="0">Contacts</mds-tabs-label>
+  <mds-tabs-label slot="tab" [tabnum]="1">Activity</mds-tabs-label>
+  <mds-tabs-label slot="tab" [tabnum]="2">Internal</mds-tabs-label>
+
+  <mds-tabs-content slot="content" [tabnum]="0">
+    <p>Contacts content will appear here.</p>
+  </mds-tabs-content>
+  <mds-tabs-content slot="content" [tabnum]="1">
+    <p>Activity content will appear here.</p>
+  </mds-tabs-content>
+  <mds-tabs-content slot="content" [tabnum]="2">
+    <internal-row-title title="Project Codes"></internal-row-title>
+    <internal-row-item title="K-Number">
+      <mds-text size="md" color="ink-darker">Not entered</mds-text>
+    </internal-row-item>
+
+    <internal-row-title title="Targeted Digital Coupon" [noPadding]="true"></internal-row-title>
+    <internal-row-item title="Value Add Channel">
+      <mds-radio-group type="stacked">
+        <mds-radio name="value-add-channel" value="yes" label="Yes" [disabled]="true"></mds-radio>
+        <mds-radio name="value-add-channel" value="no" label="No" [disabled]="true" [checked]="true"></mds-radio>
+      </mds-radio-group>
+    </internal-row-item>
+    <internal-row-item title="Rate Used">
+      <mds-text size="md" color="ink-darker">Base Agency/CPG</mds-text>
+    </internal-row-item>
+    <internal-row-item title="Circulation & Cost" tooltip="Circulation and Cost editable at the ad group level">
+      <div class="split-columns">
+        <div class="split-columns__col">
+          <mds-text size="md" fontweight="heavy" class="split-col-title">Total Circulation</mds-text>
+          <mds-text size="md">{{ totalCirculation }}</mds-text>
+        </div>
+        <div class="split-columns__col">
+          <mds-text size="md" fontweight="heavy" class="split-col-title">Total Cost</mds-text>
+          <mds-text size="md">{{ totalCost }}</mds-text>
+        </div>
+      </div>
+      <button class="breakdown-toggle" (click)="showBreakdown = !showBreakdown">
+        <mds-text size="md" fontweight="bold" color="brand-primary">{{ showBreakdown ? 'Hide Breakdown' : 'Show Breakdown' }}</mds-text>
+        <mds-icon
+          [name]="showBreakdown ? 'chevron-up' : 'chevron-down'"
+          color="accent"
+          size="md">
+        </mds-icon>
+      </button>
+      <div class="breakdown-content" [class.breakdown-content--open]="showBreakdown">
+        <div class="breakdown-inner">
+          <mds-table [data]="breakdownData" dataIdentifierKey="id" loadType="client">
+            <mds-table-column key="name" title="Name">
+              <mds-table-cell-text #mdsCell></mds-table-cell-text>
+            </mds-table-column>
+            <mds-table-column key="circulation" title="Circulation">
+              <mds-table-cell-text #mdsCell></mds-table-cell-text>
+            </mds-table-column>
+            <mds-table-column key="cost" title="Cost">
+              <mds-table-cell-text #mdsCell></mds-table-cell-text>
+            </mds-table-column>
+          </mds-table>
+        </div>
+      </div>
+    </internal-row-item>
+
+    <mds-tabs [selectedindex]="0" class="inner-tabs">
+      <mds-tabs-label slot="tab" [tabnum]="0">Billing</mds-tabs-label>
+      <mds-tabs-label slot="tab" [tabnum]="1">Salesforce</mds-tabs-label>
+
+      <mds-tabs-content slot="content" [tabnum]="0">
+        <internal-row-item class="flush-top" title="Campaign Budget" tooltip="Campaign budget is set at the campaign level and shared across all ad groups.">
+          <mds-text size="md" color="ink-darker">Not entered</mds-text>
+        </internal-row-item>
+        <internal-row-item title="Is this a multi-supplier campaign?">
+          <mds-radio-group type="stacked">
+            <mds-radio name="multi-supplier" value="yes" label="Yes"></mds-radio>
+            <mds-radio name="multi-supplier" value="no" label="No" [checked]="true"></mds-radio>
+          </mds-radio-group>
+        </internal-row-item>
+        <internal-row-title title="Account Name" description="You can find campaign, billing, and contact information in campaign settings.">
+          <mds-badge label="Primary Account" size="sm"></mds-badge>
+        </internal-row-title>
+        <internal-row-item title="Is an agency involved with this campaign, on this account?">
+          <mds-radio-group type="stacked">
+            <mds-radio name="agency-involved" value="yes" label="Yes" [disabled]="true"></mds-radio>
+            <mds-radio name="agency-involved" value="no" label="No" [disabled]="true" [checked]="true"></mds-radio>
+          </mds-radio-group>
+        </internal-row-item>
+        <internal-row-item title="Is an Insertion Order required?" tooltip="An Insertion Order is a formal agreement between the advertiser and the media vendor.">
+          <mds-radio-group type="stacked">
+            <mds-radio name="insertion-order" value="yes" label="Yes" [disabled]="true"></mds-radio>
+            <mds-radio name="insertion-order" value="no" label="No" [disabled]="true" [checked]="true"></mds-radio>
+          </mds-radio-group>
+        </internal-row-item>
+        <internal-row-item title="Is a PO required?" tooltip="A Purchase Order is required when the account mandates formal procurement approval before spend.">
+          <mds-radio-group type="stacked">
+            <mds-radio name="po-required" value="yes" label="Yes" [disabled]="true"></mds-radio>
+            <mds-radio name="po-required" value="no" label="No" [disabled]="true" [checked]="true"></mds-radio>
+          </mds-radio-group>
+        </internal-row-item>
+      </mds-tabs-content>
+      <mds-tabs-content slot="content" [tabnum]="1">
+        <p>Salesforce content will appear here.</p>
+      </mds-tabs-content>
+    </mds-tabs>
+  </mds-tabs-content>
+</mds-tabs>
+</div>

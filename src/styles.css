@@ -1,0 +1,23 @@
+@import '@meridian/core/css/base.css';
+@import '@meridian/core/css/variables.css';
+@import '@meridian/core/css/kroger-theme.css';
+@import '@meridian/core/css/core.css';
+
+:root {
+  --mds-color-brand-lightest: var(--mds-color-blue-lightest);
+  --mds-color-brand-lighter: var(--mds-color-blue-lighter);
+  --mds-color-brand-light: var(--mds-color-blue-light);
+  --mds-color-brand-primary: var(--mds-color-blue-primary);
+  --mds-color-brand-dark: var(--mds-color-blue-dark);
+  --mds-color-brand-darker: var(--mds-color-blue-darker);
+  --mds-color-brand-darkest: var(--mds-color-blue-darkest);
+  --mds-color-brand-focus: var(--mds-color-blue-focus);
+
+  --mds-color-brand-lightest-hsl: 210, 80%, 98%;
+  --mds-color-brand-lighter-hsl: 204, 80%, 90%;
+  --mds-color-brand-light-hsl: 215, 96%, 70%;
+  --mds-color-brand-primary-hsl: 210, 66%, 46%;
+  --mds-color-brand-dark-hsl: 213, 83%, 35%;
+  --mds-color-brand-darker-hsl: 213, 90%, 27%;
+  --mds-color-brand-darkest-hsl: 215, 73%, 22%;
+}
