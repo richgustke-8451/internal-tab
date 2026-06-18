@@ -1,0 +1,1 @@
+var a=class{static toggleSelectorChecked(e,c,d=!0,h,k){e.checked=c;let t=e.checked;return h||(t=e.checked?e.value:""),d&&k.emit(t),t}static getRadioCheckedValue(e,c){return(!!e||e===!1||e===0)&&e===c}};export{a};
